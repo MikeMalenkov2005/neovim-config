@@ -8,7 +8,7 @@ require("mason").setup({
     }
 })
 require("mason-lspconfig").setup({
-  ensure_installed = { "lua_ls", "clangd", "quick_lint_js", "jdtls" }
+  ensure_installed = { "lua_ls", "clangd", "quick_lint_js" }
 })
 
 local on_attach = function(_, _)
@@ -49,4 +49,4 @@ vim.diagnostic.config({ virtual_text = true, update_in_insert = true })
 
 vim.lsp.enable('lua_ls')
 vim.lsp.enable('clangd')
-vim.lsp.enable('jdtls')
+

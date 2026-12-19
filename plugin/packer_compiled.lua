@@ -49,8 +49,8 @@ local function save_profiles(threshold)
 end
 
 time([[Luarocks path setup]], true)
-local package_path_str = "/home/mikem/.cache/nvim/packer_hererocks/2.1.1741730670/share/lua/5.1/?.lua;/home/mikem/.cache/nvim/packer_hererocks/2.1.1741730670/share/lua/5.1/?/init.lua;/home/mikem/.cache/nvim/packer_hererocks/2.1.1741730670/lib/luarocks/rocks-5.1/?.lua;/home/mikem/.cache/nvim/packer_hererocks/2.1.1741730670/lib/luarocks/rocks-5.1/?/init.lua"
-local install_cpath_pattern = "/home/mikem/.cache/nvim/packer_hererocks/2.1.1741730670/lib/lua/5.1/?.so"
+local package_path_str = "/home/mikem/.cache/nvim/packer_hererocks/2.1.1761786044/share/lua/5.1/?.lua;/home/mikem/.cache/nvim/packer_hererocks/2.1.1761786044/share/lua/5.1/?/init.lua;/home/mikem/.cache/nvim/packer_hererocks/2.1.1761786044/lib/luarocks/rocks-5.1/?.lua;/home/mikem/.cache/nvim/packer_hererocks/2.1.1761786044/lib/luarocks/rocks-5.1/?/init.lua"
+local install_cpath_pattern = "/home/mikem/.cache/nvim/packer_hererocks/2.1.1761786044/lib/lua/5.1/?.so"
 if not string.find(package.path, package_path_str, 1, true) then
   package.path = package.path .. ';' .. package_path_str
 end
@@ -139,6 +139,11 @@ _G.packer_plugins = {
     path = "/home/mikem/.local/share/nvim/site/pack/packer/start/nvim-cmp",
     url = "https://github.com/hrsh7th/nvim-cmp"
   },
+  ["nvim-jdtls"] = {
+    loaded = true,
+    path = "/home/mikem/.local/share/nvim/site/pack/packer/start/nvim-jdtls",
+    url = "https://github.com/mfussenegger/nvim-jdtls"
+  },
   ["nvim-lspconfig"] = {
     loaded = true,
     path = "/home/mikem/.local/share/nvim/site/pack/packer/start/nvim-lspconfig",
@@ -164,13 +169,6 @@ _G.packer_plugins = {
     path = "/home/mikem/.local/share/nvim/site/pack/packer/start/packer.nvim",
     url = "https://github.com/wbthomason/packer.nvim"
   },
-  ["pgsql.vim"] = {
-    loaded = false,
-    needs_bufread = true,
-    only_cond = false,
-    path = "/home/mikem/.local/share/nvim/site/pack/packer/opt/pgsql.vim",
-    url = "https://github.com/lifepillar/pgsql.vim"
-  },
   ["plenary.nvim"] = {
     loaded = true,
     path = "/home/mikem/.local/share/nvim/site/pack/packer/start/plenary.nvim",
@@ -184,18 +182,6 @@ _G.packer_plugins = {
 }
 
 time([[Defining packer_plugins]], false)
-vim.cmd [[augroup packer_load_aucmds]]
-vim.cmd [[au!]]
-  -- Filetype lazy-loads
-time([[Defining lazy-load filetype autocommands]], true)
-vim.cmd [[au FileType sql ++once lua require("packer.load")({'pgsql.vim'}, { ft = "sql" }, _G.packer_plugins)]]
-time([[Defining lazy-load filetype autocommands]], false)
-vim.cmd("augroup END")
-vim.cmd [[augroup filetypedetect]]
-time([[Sourcing ftdetect script at: /home/mikem/.local/share/nvim/site/pack/packer/opt/pgsql.vim/ftdetect/pgsql.vim]], true)
-vim.cmd [[source /home/mikem/.local/share/nvim/site/pack/packer/opt/pgsql.vim/ftdetect/pgsql.vim]]
-time([[Sourcing ftdetect script at: /home/mikem/.local/share/nvim/site/pack/packer/opt/pgsql.vim/ftdetect/pgsql.vim]], false)
-vim.cmd("augroup END")
 
 _G._packer.inside_compile = false
 if _G._packer.needs_bufread == true then
@@ -211,4 +197,3 @@ if not no_errors then
   error_msg = error_msg:gsub('"', '\\"')
   vim.api.nvim_command('echohl ErrorMsg | echom "Error in packer_compiled: '..error_msg..'" | echom "Please check your config for correctness" | echohl None')
 end
-
